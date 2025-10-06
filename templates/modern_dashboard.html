@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Analytics Professional Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="particles"></div>
+    
+    <!-- Main Header -->
+    <div class="main-header">
+        <h1>🏏 IPL Analytics Professional Dashboard</h1>
+        <h3>Comprehensive Cricket Analytics & Predictive Modeling Platform</h3>
+        <p><strong>National Level Hackathon Project</strong></p>
+        <p>Features: Advanced UI | Interactive Dashboards | ML Predictions | Real-time Analytics</p>
+    </div>
+    
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <div class="dashboard-tabs">
+            <button class="tab-button active" data-tab="season-insights">📊 Season Insights</button>
+            <button class="tab-button" data-tab="venue-impact">🏟️ Venue Impact</button>
+            <button class="tab-button" data-tab="head-to-head">⚔️ Head-to-Head</button>
+            <button class="tab-button" data-tab="orange-purple-cap">🏆 Orange & Purple Cap</button>
+            <button class="tab-button" data-tab="player-career">📈 Player Career</button>
+            <button class="tab-button" data-tab="match-predictor">🎯 Match Predictor</button>
+            <button class="tab-button" data-tab="score-predictor">📊 Score Predictor</button>
+            <button class="tab-button" data-tab="playing-xi">👥 Playing XI</button>
+        </div>
+        
+        <!-- Season Insights Tab -->
+        <div id="season-insights" class="tab-content active">
+            <h2 class="gradient-text">📊 Season Insights Dashboard</h2>
+            <div class="controls">
+                <div class="control-group">
+                    <label>Select Season:</label>
+                    <select id="season-select">
+                        <option value="All Seasons">All Seasons</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="season-metrics" class="metrics-grid">
+                <div class="loading">Loading season insights...</div>
+            </div>
+            
+            <div class="chart-container">
+                <div id="season-charts"></div>
+            </div>
+            
+            <div class="chart-container">
+                <div id="top-batsmen-chart"></div>
+            </div>
+        </div>
+        
+        <!-- Venue Impact Tab -->
+        <div id="venue-impact" class="tab-content">
+            <h2 class="gradient-text">🏟️ Venue Impact Dashboard</h2>
+            <div class="controls">
+                <div class="control-group">
+                    <label>Select Venue:</label>
+                    <select id="venue-select">
+                        <option value="All Venues">All Venues</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="venue-metrics" class="metrics-grid">
+                <div class="loading">Loading venue analysis...</div>
+            </div>
+            
+            <div class="chart-container">
+                <div id="venue-charts"></div>
+            </div>
+        </div>
+        
+        <!-- Head-to-Head Tab -->
+        <div id="head-to-head" class="tab-content">
+            <h2 class="gradient-text">⚔️ Head-to-Head Analysis</h2>
+            <div class="controls">
+                <div class="control-group">
+                    <label>Team 1:</label>
+                    <select id="h2h-team1-select">
+                        <option value="">Select Team 1</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Team 2:</label>
+                    <select id="h2h-team2-select">
+                        <option value="">Select Team 2</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>&nbsp;</label>
+                    <button onclick="loadHeadToHead()">Compare Teams</button>
+                </div>
+            </div>
+            
+            <div id="h2h-result"></div>
+        </div>
+        
+        <!-- Orange & Purple Cap Tab -->
+        <div id="orange-purple-cap" class="tab-content">
+            <h2 class="gradient-text">🏆 Orange & Purple Cap Tracker</h2>
+            <div class="controls">
+                <div class="control-group">
+                    <label>Select Season:</label>
+                    <select id="cap-season-select">
+                        <option value="All Seasons">All Seasons</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="cap-leaders" class="metrics-grid">
+                <div class="loading">Loading cap race...</div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div class="chart-container">
+                    <div id="orange-cap-chart"></div>
+                </div>
+                <div class="chart-container">
+                    <div id="purple-cap-chart"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Player Career Tab -->
+        <div id="player-career" class="tab-content">
+            <h2 class="gradient-text">📈 Player Career Tracker</h2>
+            <div class="controls">
+                <div class="control-group">
+                    <label>Select Player:</label>
+                    <select id="player-select">
+                        <option value="">Select Player</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>&nbsp;</label>
+                    <button onclick="loadPlayerCareer()">Track Career</button>
+                </div>
+            </div>
+            
+            <div id="player-stats"></div>
+            <div id="player-charts"></div>
+        </div>
+        
+        <!-- Match Predictor Tab -->
+        <div id="match-predictor" class="tab-content">
+            <h2 class="gradient-text">🎯 Match Outcome Predictor</h2>
+            <div class="controls">
+                <div class="control-group">
+                    <label>Team 1:</label>
+                    <select id="team1-select">
+                        <option value="">Select Team 1</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Team 2:</label>
+                    <select id="team2-select">
+                        <option value="">Select Team 2</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Venue:</label>
+                    <select id="match-venue-select">
+                        <option value="">Select Venue</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Toss Winner:</label>
+                    <select id="toss-winner-select">
+                        <option value="Team 1">Team 1</option>
+                        <option value="Team 2">Team 2</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Toss Decision:</label>
+                    <select id="toss-decision-select">
+                        <option value="bat">Bat First</option>
+                        <option value="field">Field First</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>&nbsp;</label>
+                    <button id="predict-button">🎯 Predict Winner</button>
+                </div>
+            </div>
+            
+            <div id="prediction-result"></div>
+        </div>
+        
+        <!-- Score Predictor Tab -->
+        <div id="score-predictor" class="tab-content">
+            <h2 class="gradient-text">📊 Score Predictor</h2>
+            <div class="controls">
+                <div class="control-group">
+                    <label>Batting Team:</label>
+                    <select id="batting-team-select">
+                        <option value="">Select Team</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Venue:</label>
+                    <select id="score-venue-select">
+                        <option value="">Select Venue</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Toss Decision:</label>
+                    <select id="score-toss-select">
+                        <option value="bat">Bat First</option>
+                        <option value="field">Field First</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>&nbsp;</label>
+                    <button onclick="predictScore()">📊 Predict Score</button>
+                </div>
+            </div>
+            
+            <div id="score-prediction-result"></div>
+        </div>
+        
+        <!-- Playing XI Tab -->
+        <div id="playing-xi" class="tab-content">
+            <h2 class="gradient-text">👥 Best Playing XI Recommender</h2>
+            <div class="controls">
+                <div class="control-group">
+                    <label>Select Team:</label>
+                    <select id="xi-team-select">
+                        <option value="">Select Team</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>&nbsp;</label>
+                    <button onclick="generatePlayingXI()">👥 Generate Best XI</button>
+                </div>
+            </div>
+            
+            <div id="playing-xi-result"></div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="container">
+        <div class="glass" style="padding: 2rem; border-radius: 20px; text-align: center; margin-top: 3rem;">
+            <h4 class="gradient-text">🚀 IPL Analytics Professional Dashboard</h4>
+            <p style="color: rgba(255,255,255,0.8); margin: 1rem 0;">Developed for National Level Hackathon | Advanced Cricket Analytics Platform</p>
+            <p style="color: rgba(255,255,255,0.6);"><strong>Features:</strong> Modern UI | Interactive Dashboards | ML Predictions | Real-time Insights</p>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
